@@ -101,5 +101,12 @@ To design and deploy a functional Endpoint Detection and Response (EDR) and Digi
 <img width="3840" height="2064" alt="Screenshot 2026-03-10 145652" src="https://github.com/user-attachments/assets/7ce3f8d0-27e1-4f68-ab35-4db352c6171d" /><br>
 <br>
 
+## Conclusion
+
+The completion of this lab demonstrates proficiency in managing the End-to-End Incident Response Lifecycle. By successfully deploying a centralized Velociraptor server and integrating a remote Windows endpoint, I simulated the challenges of securing a distributed environment.
+
+The core takeaway of this project was the transition from passive monitoring to active hunting. Through the analysis of VAD memory structures and process lineage, I practiced the investigative mindset required to identify "silent" threats that traditional antivirus often misses. Furthermore, executing host isolation proved the ability to take decisive action to protect organizational assets under pressure.
+
+This environment now serves as a scalable "Forensic Sandbox," allowing for future research into ransomware behavior, custom rule development, and automated threat-hunting playbooks.
 
 
