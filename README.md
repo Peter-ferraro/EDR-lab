@@ -48,4 +48,58 @@ To design and deploy a functional Endpoint Detection and Response (EDR) and Digi
 <img width="3840" height="2160" alt="Screenshot 2026-03-10 125553" src="https://github.com/user-attachments/assets/430aa5b7-d3c2-4605-86a1-c925676c24c9" /><br>
 <br>
 
+### Live Triage & Endpoint Visibility
+
+- System Verification: Confirmed the client "checked in" to the Ubuntu dashboard, indicated by a green status icon.
+
+- Process Analysis: Executed the Windows.System.Pslist artifact to pull a live snapshot of all running processes.<br?
+<br>
+
+<img width="3840" height="2064" alt="Screenshot 2026-03-11 111637" src="https://github.com/user-attachments/assets/f004fe79-6a05-4a85-98ed-407752c8cf15" /><br>
+<br>
+
+- Command-Line Inspection: Analyzed the results for unusual process parent-child relationships and suspicious command-line arguments (e.g., encoded PowerShell scripts).
+
+### Deep-Dive Forensic Investigation
+
+- Memory Forensics: Ran the Windows.System.VAD hunt. Configured a ProtectionRegex for EXECUTE_READWRITE (RWX) memory pages to detect potential fileless malware or code injection.<br>
+<br>
+
+<img width="3840" height="2064" alt="Screenshot 2026-03-11 112103" src="https://github.com/user-attachments/assets/505e3289-473e-4792-9585-310feb0ac0a8" /><br>
+<br>
+
+- Persistence Hunting: Collected Windows.Sys.Amcache artifact to identify any programs configured to run automatically, looking for unsigned binaries in non-standard directories.<br>
+<br>
+
+<img width="3840" height="2064" alt="Screenshot 2026-03-11 112440" src="https://github.com/user-attachments/assets/6bb09911-441e-4a09-baf0-60eef74059d2" /><br>
+<br>
+
+- Historical Analysis: Conducted a Windows.Applications.Chrome.History hunt to reconstruct user activity and identify potential "Initial Access" vectors, such as malicious file downloads.<br>
+<br>
+
+<img width="3840" height="2064" alt="Screenshot 2026-03-11 111843" src="https://github.com/user-attachments/assets/48d672b5-8819-484e-928b-e8b88f4539cc" /><br>
+<br>
+
+### Incident Response & Containment
+
+- Surgical Isolation: Deployed the Windows.Remediation.Quarantine artifact to isolate the Windows 11 host.<br>
+<br>
+
+<img width="3840" height="2064" alt="Screenshot 2026-03-10 145118" src="https://github.com/user-attachments/assets/9bff8728-29a3-4075-8998-c8def43187d2" />
+<img width="3840" height="2064" alt="Screenshot 2026-03-10 145338" src="https://github.com/user-attachments/assets/5f5ac61b-c164-4d01-abd7-889b58c91873" /><br>
+<br>
+
+- Verification of Containment: Verified that the Windows host could no longer reach the internet or local network (ping/browser tests) while confirming the Velociraptor management channel remained functional.<br>
+<br>
+
+<img width="3840" height="2064" alt="Screenshot 2026-03-10 145256" src="https://github.com/user-attachments/assets/35482a0b-d8ce-4389-91fb-caebca6eeae0" /><br>
+<br>
+
+- Remediation: Once the "investigation" was complete, updated the quarantine parameters with the RemovePolicy flag to restore the host to a normal network state.
+
+<img width="3840" height="2064" alt="Screenshot 2026-03-10 145620" src="https://github.com/user-attachments/assets/c74a3a28-2322-42a7-9660-36a15548ed2f" />
+<img width="3840" height="2064" alt="Screenshot 2026-03-10 145652" src="https://github.com/user-attachments/assets/7ce3f8d0-27e1-4f68-ab35-4db352c6171d" /><br>
+<br>
+
+
 
